@@ -2,11 +2,14 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#e9e2d4" />
   <title>The C++23 Gallery</title>
   <meta name="description" content="A quiet first-person gallery for learning C++23: 643 exhibits across eight wings." />
-  <script type="module" crossorigin src="./assets/index-BBCZP4jo.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-YGHZ2mXQ.css">
+  <script type="module" crossorigin src="./assets/index-Di8MyMBw.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CoZ3LTZw.css">
 </head>
 <body>
   <div id="app"></div>
@@ -27,6 +30,25 @@
     <div id="toast" role="status" aria-live="polite"></div>
     <div id="resume">Click to continue</div>
     <div id="keys"><span><kbd>M</kbd> Map</span><span><kbd>Esc</kbd> Menu</span></div>
+
+    <!-- touch controls: a stick for the left thumb, and a few buttons -->
+    <div id="touch-ui">
+      <div id="stick" aria-hidden="true"><div class="knob"></div></div>
+      <div class="corner top">
+        <button id="t-map" class="round" aria-label="Map">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4Zm0 0v13m6-10.5v13" /></svg>
+        </button>
+        <button id="t-menu" class="round" aria-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+      </div>
+      <div class="corner bottom">
+        <button id="t-unread" class="pill">Mark unread</button>
+        <button id="t-closer" class="round big" aria-label="Look closer" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /><path d="M7.5 10.5h6" /><path class="plus" d="M10.5 7.5v6" /></svg>
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- loading -->
@@ -48,7 +70,16 @@
         each room one topic, and each of the 643 exhibits a single idea, printed on the wall with a short example.
         Walk at your own pace, and follow <em>See also</em> links to drift between related ideas.
       </p>
-      <div class="controls">
+      <div class="controls touch-only">
+        <div><kbd>Left thumb</kbd><span>Walk: drag anywhere on the left</span></div>
+        <div><kbd>Drag</kbd><span>Look around</span></div>
+        <div><kbd>Hold</kbd><span>Rest a finger on the floor to step there</span></div>
+        <div><kbd>Tap</kbd><span>Follow a link on an exhibit</span></div>
+        <div><kbd class="icon"><svg viewBox="0 0 24 24" aria-label="Magnifier"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg></kbd><span>Look closer, or back again</span></div>
+        <div><kbd>Mark unread</kbd><span>Shown while an exhibit is in view</span></div>
+        <div><kbd>Map</kbd><kbd>Menu</kbd><span>Buttons at the top right</span></div>
+      </div>
+      <div class="controls desktop-only">
         <div><kbd>Mouse</kbd><span>Look around</span></div>
         <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Walk</span></div>
         <div><kbd>Shift</kbd><span>Hold while looking at the floor to step there</span></div>
@@ -79,7 +110,7 @@
       <h2>Gallery map</h2>
       <p id="map-summary"></p>
       <ol id="map-wings"></ol>
-      <p class="small">Click a room to walk to its next unread exhibit.</p>
+      <p class="small"><span class="desktop-only">Click</span><span class="touch-only">Tap</span> a room to walk to its next unread exhibit.</p>
       <button id="map-close" class="quiet">Close</button>
     </aside>
   </section>
