@@ -6,10 +6,10 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#e9e2d4" />
-  <title>The C++23 Gallery</title>
-  <meta name="description" content="A quiet first-person gallery for learning C++23: 643 exhibits across eight wings." />
-  <script type="module" crossorigin src="./assets/index-DjshxZ-x.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CYJY9HFL.css">
+  <title>The Gallery</title>
+  <meta name="description" content="A quiet first-person gallery to walk round, with eight wings of exhibits." />
+  <script type="module" crossorigin src="./assets/index-Dg9wjcMW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BJMfjRXe.css">
 </head>
 <body>
   <div id="app"></div>
@@ -54,7 +54,8 @@
   <!-- loading -->
   <section id="loading" class="veil">
     <div class="loading-inner">
-      <h1>The C++23 Gallery</h1>
+      <!-- the titles are filled in from the collection as soon as it loads -->
+      <h1 id="loading-title">&nbsp;</h1>
       <p id="loading-text">Preparing the gallery…</p>
       <div class="bar"><div id="loading-bar"></div></div>
     </div>
@@ -64,10 +65,9 @@
   <section id="welcome" class="veil" hidden>
     <div class="card" role="dialog" aria-labelledby="welcome-title">
       <p class="eyebrow" id="welcome-eyebrow">Welcome</p>
-      <h1 id="welcome-title">The C++23 Gallery</h1>
+      <h1 id="welcome-title"></h1>
       <p class="lead" id="welcome-lead">
-        A quiet place to learn modern C++. Each of the eight wings holds one part of the syllabus,
-        each room one topic, and each of the 643 exhibits a single idea, printed on the wall with a short example.
+        <span id="welcome-intro"></span>
         Walk at your own pace, and follow <em>See also</em> links to drift between related ideas.
       </p>
       <div class="controls touch-only">
